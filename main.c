@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 enum Type {WHISKEY, VODKA, BEER, TEQUILA, WINE, CHAMPAGNE, RUM, GIN, COGNAC, LIQUEUR};
+const char *typeNames[] = {"WHISKEY", "VODKA", "BEER", "TEQUILA", "WINE", "CHAMPAGNE", "RUM", "GIN", "COGNAC", "LIQUEUR"};
 
 struct Producer {
     char name[40];
@@ -12,6 +13,7 @@ struct liquor {
     char name[40];
     enum Type type;
     float price;
+    float alcohol;
     int quantity;
     int age;
     struct Producer producer;
@@ -43,6 +45,9 @@ void add_liquor(struct liquor items[], int *count) {
     printf("Enter price: ");
     scanf("%f", &items[*count].price);
 
+    printf("Enter alcohol %%: ");
+    scanf("%f", &items[*count].alcohol);
+
     printf("Enter quantity: ");
     scanf("%d", &items[*count].quantity);
 
@@ -61,8 +66,9 @@ void add_liquor(struct liquor items[], int *count) {
 void print_liquor(struct liquor l) {
     printf("ID: %d\n", l.id);
     printf("Name: %s\n", l.name);
-    printf("Type: %d\n", l.type);
+    printf("Type: %s\n", typeNames[l.type]);
     printf("Price: %.2f\n", l.price);
+    printf("Alcohol: %.1f%%\n", l.alcohol);
     printf("Quantity: %d\n", l.quantity);
     printf("Age: %d\n", l.age);
     printf("Producer: %s, %s\n", l.producer.name, l.producer.country);
