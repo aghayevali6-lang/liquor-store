@@ -78,11 +78,28 @@ void print_all(struct liquor items[], int count) {
 int main(void) {
     struct liquor items[75];
     int count=0;
+    int menu;
 
-    add_liquor(items, &count);
+    do {
+    printf("\n1. Add liquor\n");
+    printf("2. Show all\n");
+    printf("3. Show count\n");
+    printf("0. Exit\n");
+    printf("Choice: ");
+    scanf("%d", &menu);
 
-    printf("\nCount: %d\n", count);
-    print_all(items, count);
+    switch (menu) {
+        case 1:
+            add_liquor(items, &count);
+            break;
+        case 2:
+            print_all(items, count);
+            break;
+        case 3:
+            printf("Total: %d\n", count);
+            break;
+        }
+    } while (menu != 0);
 
     return 0;
 }
