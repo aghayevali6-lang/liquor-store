@@ -58,6 +58,16 @@ void add_liquor(struct liquor items[], int *count) {
     (*count)++;
 }
 
+void print_liquor(struct liquor l) {
+    printf("ID: %d\n", l.id);
+    printf("Name: %s\n", l.name);
+    printf("Type: %d\n", l.type);
+    printf("Price: %.2f\n", l.price);
+    printf("Quantity: %d\n", l.quantity);
+    printf("Age: %d\n", l.age);
+    printf("Producer: %s, %s\n", l.producer.name, l.producer.country);
+}
+
 int main(void) {
     struct liquor items[75];
     int count=0;
@@ -65,13 +75,7 @@ int main(void) {
     add_liquor(items, &count);
 
     printf("\nCount: %d\n", count);
-    printf("ID: %d\n", items[0].id);
-    printf("Name: %s\n", items[0].name);
-    printf("Type: %d\n", items[0].type);
-    printf("Price: %.2f\n", items[0].price);
-    printf("Quantity: %d\n", items[0].quantity);
-    printf("Age: %d\n", items[0].age);
-    printf("Producer: %s, %s\n", items[0].producer.name, items[0].producer.country);
-    
+    print_liquor(items[0]);
+
     return 0;
 }
