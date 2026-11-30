@@ -68,6 +68,13 @@ void print_liquor(struct liquor l) {
     printf("Producer: %s, %s\n", l.producer.name, l.producer.country);
 }
 
+void print_all(struct liquor items[], int count) {
+    for (int i = 0; i < count; i++) {
+        printf("\nLiquor %d\n", i + 1);
+        print_liquor(items[i]);
+    }
+}
+
 int main(void) {
     struct liquor items[75];
     int count=0;
@@ -75,7 +82,7 @@ int main(void) {
     add_liquor(items, &count);
 
     printf("\nCount: %d\n", count);
-    print_liquor(items[0]);
+    print_all(items, count);
 
     return 0;
 }
