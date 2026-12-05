@@ -40,7 +40,7 @@ void add_liquor(struct liquor items[], int *count) {
            "Choose type: ");
     int t;
     scanf("%d", &t);
-    items[*count].type = (enum Type)(t - 1);
+    items[*count].type = (enum Type)(t-1);
 
     printf("Enter price: ");
     scanf("%f", &items[*count].price);
@@ -75,10 +75,42 @@ void print_liquor(struct liquor l) {
 }
 
 void print_all(struct liquor items[], int count) {
-    for (int i = 0; i < count; i++) {
-        printf("\nLiquor %d\n", i + 1);
+    for (int i=0; i<count; i++) {
+        printf("\nLiquor %d\n", i+1);
         print_liquor(items[i]);
     }
+}
+
+int find_by_id(struct liquor items[], int count, int id) {
+    for (int i=0; i<count; i++) {
+        if (items[i].id==id) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void delete_liquor(struct liquor items[], int *count) {
+        if (*count==0) {
+        printf("There is no liquor to delete.\n");
+        return;
+    }
+    int id;
+    printf("Enter ID to delete: ");
+    scanf("%d", &id);
+
+    int index=find_by_id(items, *count, id);
+
+    if (index==-1) {
+        printf("ID not found.\n");
+        return;
+    }
+
+    for (int i=index; i<*count-1; i++) {
+        items[i]=items[i+1];
+    }
+    (*count)--;
+    printf("Liquor deleted.\n");
 }
 
 int main(void) {
@@ -90,6 +122,7 @@ int main(void) {
     printf("\n1. Add liquor\n");
     printf("2. Show all\n");
     printf("3. Show count\n");
+    printf("4. Delete liquor\n");
     printf("0. Exit\n");
     printf("Choice: ");
     scanf("%d", &menu);
@@ -104,6 +137,9 @@ int main(void) {
         case 3:
             printf("Total: %d\n", count);
             break;
+        case 4:
+            delete_liquor(items, &count);
+            break;    
         }
     } while (menu != 0);
 
