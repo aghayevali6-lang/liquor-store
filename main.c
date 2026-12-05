@@ -113,6 +113,63 @@ void delete_liquor(struct liquor items[], int *count) {
     printf("Liquor deleted.\n");
 }
 
+void edit_liquor(struct liquor items[], int count) {
+    if (count==0) {
+        printf("There is no liquor to edit.\n");
+        return;
+    }
+    int id;
+    printf("Enter ID to edit: ");
+    scanf("%d", &id);
+    int index=find_by_id(items, count, id);
+    if (index==-1) {
+        printf("ID not found.\n");
+        return;
+    }
+    int field;
+    do {
+        printf("\nWhat to edit?\n"
+               "1 - Name\n"
+               "2 - Price\n"
+               "3 - Alcohol\n"
+               "4 - Quantity\n"
+               "5 - Age\n"
+               "0 - Done\n"
+               "Choice: ");
+        scanf("%d", &field);
+
+        switch (field) {
+            case 0:
+                break;
+            case 1:
+                printf("New name: ");
+                scanf(" %39[^\n]", items[index].name);
+                break;
+            case 2:
+                printf("New price: ");
+                scanf("%f", &items[index].price);
+                break;
+            case 3:
+                printf("New alcohol %%: ");
+                scanf("%f", &items[index].alcohol);
+                break;
+            case 4:
+                printf("New quantity: ");
+                scanf("%d", &items[index].quantity);
+                break;
+            case 5:
+                printf("New age: ");
+                scanf("%d", &items[index].age);
+                break;
+            default:
+                printf("Invalid choice.\n");
+                break;
+        }
+    } while (field!=0);
+
+    printf("Liquor updated.\n");
+}
+
 int main(void) {
     struct liquor items[75];
     int count=0;
@@ -123,6 +180,7 @@ int main(void) {
     printf("2. Show all\n");
     printf("3. Show count\n");
     printf("4. Delete liquor\n");
+    printf("5. Edit liquor\n");
     printf("0. Exit\n");
     printf("Choice: ");
     scanf("%d", &menu);
@@ -140,8 +198,11 @@ int main(void) {
         case 4:
             delete_liquor(items, &count);
             break;    
+        case 5:
+            edit_liquor(items, count);
+            break;
         }
-    } while (menu != 0);
+    } while (menu!=0);
 
     return 0;
 }
