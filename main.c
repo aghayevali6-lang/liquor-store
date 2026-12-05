@@ -134,6 +134,7 @@ void edit_liquor(struct liquor items[], int count) {
                "3 - Alcohol\n"
                "4 - Quantity\n"
                "5 - Age\n"
+               "6 - Type\n"
                "0 - Done\n"
                "Choice: ");
         scanf("%d", &field);
@@ -161,6 +162,24 @@ void edit_liquor(struct liquor items[], int count) {
                 printf("New age: ");
                 scanf("%d", &items[index].age);
                 break;
+            case 6: {
+                int t;
+                printf("Types:\n"
+                       "1 - WHISKEY\n"
+                       "2 - VODKA\n"
+                       "3 - BEER\n"
+                       "4 - TEQUILA\n"
+                       "5 - WINE\n"
+                       "6 - CHAMPAGNE\n"
+                       "7 - RUM\n"
+                       "8 - GIN\n"
+                       "9 - COGNAC\n"
+                       "10 - LIQUEUR\n"
+                       "Choose type: ");
+                scanf("%d", &t);
+                items[index].type = (enum Type)(t - 1);
+                break;
+            }
             default:
                 printf("Invalid choice.\n");
                 break;
@@ -168,6 +187,30 @@ void edit_liquor(struct liquor items[], int count) {
     } while (field!=0);
 
     printf("Liquor updated.\n");
+}
+
+void search_by_name(struct liquor items[], int count) {
+    if (count==0) {
+        printf("There is no liquor to search.\n");
+        return;
+    }
+
+    char name[40];
+    printf("Enter name to search: ");
+    scanf(" %39[^\n]", name);
+
+    int found=0;
+    for (int i=0; i<count; i++) {
+        if (strcmp(items[i].name, name)==0) {
+            printf("\n");
+            print_liquor(items[i]);
+            found=1;
+        }
+    }
+
+    if (found==0) {
+        printf("No liquor found.\n");
+    }
 }
 
 int main(void) {
@@ -181,6 +224,7 @@ int main(void) {
     printf("3. Show count\n");
     printf("4. Delete liquor\n");
     printf("5. Edit liquor\n");
+    printf("6. Search by name\n");
     printf("0. Exit\n");
     printf("Choice: ");
     scanf("%d", &menu);
@@ -200,6 +244,9 @@ int main(void) {
             break;    
         case 5:
             edit_liquor(items, count);
+            break;
+        case 6:
+            search_by_name(items, count);
             break;
         }
     } while (menu!=0);
